@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta ch    .small-btn:hover {
+  background: #2980b9;
+}
+    
+    .search-box {
+      margin-bottom: 20px;
+      display: flex;
+      gap: 10px;
+      color: rgba(255,255,255,0.05);
+    }
+    
+    .search-box input {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 0.95em;
+      border: 2px solid #000 !important;
+    }
+    
+    .search-box button {
+      padding: 8px 20px;
+      background: #27ae60;
+      color: d43725;
+      border: none;
+      bor  // --- MULTIPLE STUDENTS MODE ---
+  } else if (mode === "2") {-radius: 4px;
+      cursor: pointer;
+      font-size: 0.95em;
+    }
+    
+    .search-box button:hover {
+      background: #229954;
+    }
+    
+    body { background: #f4f4f4; }t="UTF-8">
+  <title>Industrial Engineering Student Council Expenses</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://www.ctu.edu.ph/wp-content/uploads/2019/02/admin-MAIN.png');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      margin: 0; 
+      padding: 20px;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0;
+      background: transparent;
+    }
+    h1 { 
+      text-align: center; 
+      color: #ffffff;
+      position: relative;
+      display: block;
+      width: 100%;
+      font-size: 2.5em;
+      margin: 20px 0;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+    .tabs { 
+      display: flex; 
+      justify-content: center; 
+      margin-bottom: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 10px;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .tab { 
+      padding: 10px 20px; 
+      cursor: pointer; 
+      border-bottom: 2px solid transparent;
+      color: #ffffff;
+      transition: all 0.3s ease;
+      border-radius: 4px;
+    }
+    .tab:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .tab.active { 
+      border-bottom: 2px solid #3498db; 
+      font-weight: bold; 
+      color: #3498db;
+      background: rgba(52, 152, 219, 0.2);
+    }
+    .form-group { margin-bottom: 15px; }
+    label { 
+      display: block; 
+      margin-bottom: 5px;
+      color: #ffffff;
+      font-weight: 500;
+    }
+    input[type="text"], input[type="password"] { 
+      width: 100%; 
+      padding: 12px; 
+      box-sizing: border-box;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 1em;
+    }
+    input[type="text"]::placeholder, input[type="password"]::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+    input[type="text"]:focus, input[type="password"]:focus {
+      outline: none;
+      border: 1px solid #3498db;
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 0 8px rgba(52, 152, 219, 0.5);
+    }
+    button { 
+      width: 100%; 
+      padding: 12px; 
+      background: #3498db; 
+      color: #fff; 
+      border: none; 
+      border-radius: 4px; 
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    button:hover { 
+      background: #2980b9;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
+    }
+    #studentForm, #adminForm {
+      max-width: 400px;
+      margin: 0 auto;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+    .info { margin-top: 20px; }
+    .hidden { display: none; }
+    .info { margin-top: 20px; }
+    .hidden { display: none; }
+    table { 
+      margin: 20px auto;
+      table-layout: auto;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      max-width: 90%;
+    }
+    th, td { 
+      text-align: left;
+      padding: 10px;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      max-width: 150px;
+    }
+    
+    /* Animation for login */
+    @keyframes slideIn {
+      from {
+        transform: translateX(120%);
+        opacity: 0;
+        filter: blur(10px);
+      }
+      to {
+        transform: translateX(0%);
+        opacity: 1;
+        filter: blur(0px);
+      }
+    }
+    
+    .info-container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #f8f9fa;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+      animation: slideIn 0.7s ease;
+    }
+    .admin-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.small-btn {
+  padding: 5px 8px;
+  font-size: 0.95em;
+  border-radius: 5px;
+  background: #3498db;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+  min-width: 120px;
+}
+
+.small-btn:hover {
+  background: #2980b9;
+}
+
+    .admin-section {
+      max-width: 90%;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .admin-section h3 {
+      text-align: center;
+    }
+
+    .admin-section p {
+      text-align: center;
+    }
+
+    .file-link-container {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    
+    }
+
+    .file-link-container button {
+      flex: 1;
+      padding: 10px;
+      font-size: 0.95em;
+      
+    }
+
+    .remove-file-btn {
+      background: #d43725;
+    }
+
+    .remove-file-btn:hover {
+      background: #c0392b;
+    }
+  </style>
+    <style>
+      /* Remove coin animation styles */
+      .coin-container {
+          display: none;
+      }
+    </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Student Council Expenses</h1>
+    <div class="tabs">
+      <div class="tab active" id="studentTab">Student Login</div>
+      <div class="tab" id="adminTab">Admin Login</div>
+    </div>
+    <form id="studentForm">
+      <div class="form-group">
+        <label for="studentId">Student ID Number</label>
+        <input type="text" id="studentId" required>
+      </div>
+      <button type="submit">Track Expenses</button>
+    </form>
+    <form id="adminForm" class="hidden">
+      <div class="form-group">
+        <label for="adminUser">Username</label>
+        <input type="text" id="adminUser" required>
+      </div>
+      <div class="form-group">
+        <label for="adminPass">Password</label>
+        <input type="password" id="adminPass" required>
+      </div>
+      <button type="submit">Admin Login</button>
+    </form>
+    <div class="info" id="info"></div>
+  </div>
+  
+
+  <script>
+    const studentTab = document.getElementById('studentTab');
+    const adminTab = document.getElementById('adminTab');
+    const studentForm = document.getElementById('studentForm');
+    const adminForm = document.getElementById('adminForm');
+    const info = document.getElementById('info');
+
+    // Use your SheetDB API link here
+    const SHEETDB_API = "https://sheetdb.io/api/v1/bbud14417pcuj";
+
+    let sheetData = {};
+
+    function fetchSheetData(callback) {
+  fetch(SHEETDB_API)
+    .then(res => res.json())
+    .then(data => {
+      sheetData = {};
+      data.forEach(row => {
+        const idStr = String(row.ID).trim();
+        sheetData[idStr] = {
+          name: row.Name,
+          balance: parseInt(row.Balance, 10),
+          expenses: row.Expenses ? JSON.parse(row.Expenses) : [],
+          paid: row.Paid ? JSON.parse(row.Paid) : []
+        };
+      });
+      if (callback) callback();
+    });
+}
+    const adminCreds = { username: "admin", password: "password123" };
+// ---- Paste here ----
+function calculateBalance(student) {
+  if (!student.expenses || student.expenses.length === 0) {
+    return 0;
+  }
+  return student.expenses.reduce((sum, exp) => sum + Number(exp.amount), 0);
+}
+    // Switch tabs
+    studentTab.onclick = () => {
+      studentTab.classList.add('active');
+      adminTab.classList.remove('active');
+      studentForm.classList.remove('hidden');
+      adminForm.classList.add('hidden');
+      info.innerHTML = '';
+    }
+    adminTab.onclick = () => {
+      studentTab.classList.remove('active');
+      adminTab.classList.add('active');
+      studentForm.classList.add('hidden');
+      adminForm.classList.remove('hidden');
+      info.innerHTML = '';
+    }
+
+    function showStudentData(student) {
+  document.querySelector('.tabs').style.display = 'none';
+  studentForm.style.display = 'none';
+  adminForm.style.display = 'none';
+  info.innerHTML = `
+    <h3>Welcome, ${student.name}</h3>
+    <p>Remaining Balance: ₱${calculateBalance(student)}</p>
+    <p>Current Expenses:</p>
+    <ul>${student.expenses.map(exp => `<li>${exp.item}: ₱${exp.amount}</li>`).join('')}</ul>
+    <button onclick="location.reload()">Logout</button>
+  `;
+}
+
+    function showAdminDashboard() {
+  document.querySelector('.tabs').style.display = 'none';
+  studentForm.style.display = 'none';
+  adminForm.style.display = 'none';
+
+  // Build table rows
+ let rows = Object.entries(sheetData)
+  .filter(([id, s]) => id !== "shared") // <-- This line excludes the shared row
+  .map(([id, s]) =>
+    `<tr>
+      <td>${id}</td>
+      <td>${s.name}</td>
+      <td>₱${calculateBalance(s)}</td>
+      <td>${s.expenses.map(exp => `${exp.item}: ₱${exp.amount}`).join('<br>')}</td>
+      <td>${s.paid ? s.paid.map(exp => `${exp.item}: ₱${exp.amount}`).join('<br>') : ''}</td>
+    </tr>`
+  ).join('');
+
+  info.innerHTML = `
+  <div class="info-container">
+    <h3>Student Council Expenses</h3>
+    <div class="admin-controls">
+      <button class="small-btn" onclick="addExpensePrompt()">Add New Expense</button>
+      <button class="small-btn" onclick="addStudentPrompt()">Add New Student</button>
+      <button class="small-btn" onclick="removeStudentPrompt()">Remove Student</button>
+      <button class="small-btn" onclick="markExpensePaidPrompt()">Mark Expense as Paid</button>
+    </div>
+    <div class="admin-section">
+      <h3>Admin Dashboard</h3>
+      <div class="search-box">
+        <input type="text" id="adminSearch" placeholder="Search by Student ID or Name..." onkeyup="filterAdminTable()">
+        <button onclick="filterAdminTable()">Search</button>
+      </div>
+      <p>All Students:</p>
+      <table id="adminTable" border="1" cellpadding="5" cellspacing="0" style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Balance</th>
+            <th>Expenses</th>
+            <th>Paid Expenses</th>
+          </tr>
+        </thead>  
+        <tbody>
+          ${rows}
+        </tbody>
+      </table>
+      <div class="form-group file-link-bar">
+        <label for="fileUrl">Share a File Link for Students:</label>
+        <input type="text" id="fileUrl" placeholder="Paste file URL here">
+        <div class="file-link-container">
+          <button type="button" onclick="addFileLink()">Submit File Link</button>
+          <button type="button" class="remove-file-btn" onclick="removeFileLink()">Remove File Link</button>
+        </div>
+      </div>
+      <button onclick="location.reload()">Logout</button>
+    </div>
+  </div>
+`;
+}
+
+
+    // Handle student login
+    studentForm.onsubmit = function(e) {
+      e.preventDefault();
+      const id = String(document.getElementById('studentId').value).trim();
+      if (sheetData[id]) {
+        showStudentData(sheetData[id]);
+      } else {
+        info.innerHTML = `<p style="color:red;">Student ID not found.</p>`;
+      }
+    };
+
+    // Handle admin login
+    adminForm.onsubmit = function(e) {
+      e.preventDefault();
+      const user = document.getElementById('adminUser').value.trim();
+      const pass = document.getElementById('adminPass').value;
+      if (user === adminCreds.username && pass === adminCreds.password) {
+        fetchSheetData(showAdminDashboard); // Always loads the latest data
+      } else {
+        info.innerHTML = `<p style="color:red;">Invalid admin credentials.</p>`;
+      }
+    }
+
+    function updateStudentInSheet(id, student, callback) {
+      fetch(`${SHEETDB_API}/ID/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          data: {
+            Balance: student.balance,
+            Expenses: JSON.stringify(student.expenses)
+          }
+        })
+      }).then(() => { if (callback) callback(); });
+    }
+    function showStudentData(student) {
+  document.querySelector('.tabs').style.display = 'none';
+  studentForm.style.display = 'none';
+  adminForm.style.display = 'none';
+
+  // Fetch shared file link
+  fetch(`${SHEETDB_API}/search?ID=shared`)
+    .then(res => res.json())
+    .then(sharedRows => {
+      let fileLinkHtml = "";
+      if (sharedRows.length && sharedRows[0].File) {
+        fileLinkHtml = `<a href="${sharedRows[0].File}" target="_blank">View/Download File</a>`;
+      }
+      
+      // Build current expenses list or empty message
+      let currentExpensesHtml = student.expenses && student.expenses.length > 0
+        ? `<ul>${student.expenses.map(exp => `<li>${exp.item}: ₱${exp.amount}</li>`).join('')}</ul>`
+        : `<p style="color: #7f8c8d;">No current unpaid expenses</p>`;
+      
+      // Build paid expenses list or empty message
+      let paidExpensesHtml = student.paid && student.paid.length > 0
+        ? `<ul>${student.paid.map(exp => `<li>${exp.item}: ₱${exp.amount}</li>`).join('')}</ul>`
+        : `<p style="color: #7f8c8d;">No paid expenses yet</p>`;
+      
+      info.innerHTML = `
+        
+      <div class="info-container">
+          <h3>Welcome, ${student.name}</h3>
+          <p><strong>Remaining Balance: ₱${calculateBalance(student)}</strong></p>
+          
+          <h4>Current Unpaid Expenses:</h4>
+          ${currentExpensesHtml}
+          
+          <h4>Paid Expenses:</h4>
+          ${paidExpensesHtml}
+          
+          ${fileLinkHtml ? `<div style="margin-top: 20px;"><strong>Shared File:</strong> ${fileLinkHtml}</div>` : ''}
+          
+          <button onclick="location.reload()" style="margin-top: 20px;">Logout</button>
+        </div>
+      `;
+    });
+}
+
+   window.markExpensePaidPrompt = function() {
+  // --- Step 1: Choose which student(s) to mark expenses for ---
+  const targetType = prompt(
+    "Mark expenses as paid for:\n" +
+    "1. One student\n" +
+    "2. Multiple students\n" +
+    "3. All students\n\n" +
+    "Type 1, 2, or 3:"
+  );
+  if (!targetType) return;
+
+  let studentIds = [];
+
+  if (targetType === "1") {
+    // One student
+    const id = prompt("Enter the Student ID:");
+    if (!id || !sheetData[id]) {
+      alert("Student ID not found.");
+      return;
+    }
+    studentIds.push(id);
+
+  } else if (targetType === "2") {
+    // Multiple selected students
+    const idsInput = prompt("Enter multiple Student IDs separated by commas (e.g. 2023001,2023002,2023005):");
+    if (!idsInput) return;
+    const ids = idsInput.split(",").map(i => i.trim()).filter(i => i);
+    const validIds = ids.filter(id => sheetData[id]);
+    if (validIds.length === 0) {
+      alert("No valid Student IDs found.");
+      return;
+    }
+    studentIds = validIds;
+
+  } else if (targetType === "3") {
+    // All students
+    studentIds = Object.keys(sheetData).filter(id => id !== "shared");
+  } else {
+    alert("Invalid choice.");
+    return;
+  }
+
+  // --- Step 2: Choose how many expenses to mark ---
+  const countType = prompt("Mark as paid:\n1. Single expense per student\n2. Multiple expenses per student\nType 1 or 2:");
+  if (!countType) return;
+
+  let completed = 0;
+
+  studentIds.forEach(id => {
+    const student = sheetData[id];
+    
+    if (!student.expenses || student.expenses.length === 0) {
+      completed++;
+      if (completed === studentIds.length) {
+        alert("Completed! Some students had no unpaid expenses.");
+        fetchSheetData(showAdminDashboard);
+      }
+      return;
+    }
+
+    // Show list of all expenses for this student
+    const expList = student.expenses.map((exp, idx) => `${idx + 1}. ${exp.item}: ₱${exp.amount}`).join('\n');
+
+    if (countType === "1") {
+      // ---- SINGLE EXPENSE MODE ----
+      const expNum = parseInt(prompt(`${student.name} - Select expense number to mark as paid:\n${expList}`), 10) - 1;
+      if (isNaN(expNum) || expNum < 0 || expNum >= student.expenses.length) {
+        alert(`Invalid selection for ${student.name}. Skipping.`);
+        completed++;
+        if (completed === studentIds.length) {
+          fetchSheetData(showAdminDashboard);
+        }
+        return;
+      }
+
+      const paidExpense = student.expenses.splice(expNum, 1)[0];
+      if (!student.paid) student.paid = [];
+      student.paid.push(paidExpense);
+
+    } else if (countType === "2") {
+      // ---- MULTIPLE EXPENSES MODE ----
+      const expNumsInput = prompt(`${student.name} - Enter expense numbers to mark as paid (comma-separated):\n${expList}`);
+      if (!expNumsInput) {
+        completed++;
+        if (completed === studentIds.length) {
+          fetchSheetData(showAdminDashboard);
+        }
+        return;
+      }
+
+      // Parse multiple numbers (e.g. "1,3,5")
+      const indices = expNumsInput.split(',')
+        .map(num => parseInt(num.trim(), 10) - 1)
+        .filter(num => !isNaN(num) && num >= 0 && num < student.expenses.length);
+
+      if (indices.length === 0) {
+        alert(`No valid expenses selected for ${student.name}. Skipping.`);
+        completed++;
+        if (completed === studentIds.length) {
+          fetchSheetData(showAdminDashboard);
+        }
+        return;
+      }
+
+      // Move selected expenses to paid
+      const paidExpenses = [];
+      indices.sort((a, b) => b - a); // reverse order to safely remove from array
+      indices.forEach(idx => {
+        paidExpenses.push(student.expenses.splice(idx, 1)[0]);
+      });
+
+      if (!student.paid) student.paid = [];
+      student.paid.push(...paidExpenses);
+    } else {
+      alert("Invalid option.");
+      completed++;
+      if (completed === studentIds.length) {
+        fetchSheetData(showAdminDashboard);
+      }
+      return;
+    }
+
+    // Update in SheetDB
+    fetch(`${SHEETDB_API}/ID/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        data: {
+          Expenses: JSON.stringify(student.expenses),
+          Paid: JSON.stringify(student.paid)
+        }
+      })
+    }).then(() => {
+      completed++;
+      if (completed === studentIds.length) {
+        alert(`Expenses marked as paid for ${studentIds.length} student(s)!`);
+        fetchSheetData(showAdminDashboard);
+      }
+    });
+  });
+};
+
+window.addFileLink = function() {
+  const fileUrl = document.getElementById('fileUrl').value.trim();
+  if (!fileUrl) {
+    alert("Please enter a file URL.");
+    return;
+  }
+  // PATCH the 'shared' row in SheetDB to save the file link
+  fetch(`${SHEETDB_API}/ID/shared`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ data: { File: fileUrl } })
+  }).then(() => {
+    alert("File link shared!");
+    document.getElementById('fileUrl').value = "";
+  });
+};
+
+window.removeFileLink = function() {
+  if (!confirm("Are you sure you want to remove the file link?")) {
+    return;
+  }
+  // PATCH the 'shared' row in SheetDB to remove the file link
+  fetch(`${SHEETDB_API}/ID/shared`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ data: { File: "" } })
+  }).then(() => {
+    alert("File link removed!");
+    document.getElementById('fileUrl').value = "";
+    fetchSheetData(showAdminDashboard);
+  });
+};
+
+    window.addStudentPrompt = function() {
+  const mode = prompt("Add:\n1. One student\n2. Multiple students\nType 1 or 2:");
+  if (!mode) return;
+
+  // --- SINGLE STUDENT MODE ---
+  if (mode === "1") {
+    const id = prompt("Enter new Student ID:");
+    if (!id || sheetData[id]) {
+      alert("Invalid or duplicate ID.");
+      return;
+    }
+
+    const name = prompt("Enter Student Name:");
+    if (!name) {
+      alert("Name is required.");
+      return;
+    }
+
+    const balance = parseInt(prompt("Enter Starting Balance:"), 10);
+    if (isNaN(balance)) {
+      alert("Invalid balance.");
+      return;
+    }
+
+    // Save to SheetDB
+    fetch(SHEETDB_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        data: {
+          ID: id,
+          Name: name,
+          Balance: balance,
+          Expenses: "[]",
+          Paid: "[]"
+        }
+      })
+    }).then(() => {
+      alert("Student added!");
+      fetchSheetData(showAdminDashboard);
+    });
+
+  // --- MULTIPLE STUDENTS MODE ---
+  } else if (mode && mode.toLowerCase() === "multiple") {
+    alert("You’ll now enter multiple students. Follow the prompts.");
+
+    const count = parseInt(prompt("How many students do you want to add?"), 10);
+    if (isNaN(count) || count <= 0) {
+      alert("Invalid number of students.");
+      return;
+    }
+
+    let newStudents = [];
+
+    for (let i = 0; i < count; i++) {
+      const id = prompt(`Enter Student ${i + 1} ID:`);
+      if (!id || sheetData[id]) {
+        alert("Invalid or duplicate ID. Skipping this student.");
+        continue;
+      }
+
+      const name = prompt(`Enter Student ${i + 1} Name:`);
+      if (!name) {
+        alert("Name is required. Skipping this student.");
+        continue;
+      }
+
+      const balance = parseInt(prompt(`Enter Starting Balance for ${name}:`), 10);
+      if (isNaN(balance)) {
+        alert("Invalid balance. Skipping this student.");
+        continue;
+      }
+
+      newStudents.push({ ID: id, Name: name, Balance: balance, Expenses: "[]", Paid: "[]" });
+    }
+
+    if (newStudents.length === 0) {
+      alert("No valid students added.");
+      return;
+    }
+
+    // Send them all to SheetDB in one request
+    fetch(SHEETDB_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ data: newStudents })
+    }).then(() => {
+      alert(`${newStudents.length} student(s) added successfully!`);
+      fetchSheetData(showAdminDashboard);
+    });
+
+  } else {
+    alert("Invalid option. Please type 1 or 2.");
+  }
+};
+
+    window.removeStudentPrompt = function() {
+  const mode = prompt("Remove:\n1. One student\n2. Multiple students\nType 1 or 2:");
+  if (!mode) return;
+
+  // --- SINGLE MODE ---
+  if (mode === "1") {
+    const id = prompt("Enter the Student ID to remove:");
+    if (!id || !sheetData[id]) {
+      alert("Student ID not found.");
+      return;
+    }
+
+    if (!confirm(`Are you sure you want to remove ${sheetData[id].name} (${id})? This cannot be undone.`)) {
+      return;
+    }
+
+    fetch(`${SHEETDB_API}/ID/${id}`, { method: "DELETE" })
+      .then(() => {
+        alert("Student removed!");
+        fetchSheetData(showAdminDashboard);
+      });
+
+  // --- MULTIPLE MODE ---
+  } else if (mode === "2") {
+    const idsInput = prompt("Enter Student IDs to remove, separated by commas (e.g. 2023001,2023005,2023010):");
+    if (!idsInput) {
+      alert("No IDs entered.");
+      return;
+    }
+
+    const ids = idsInput.split(',')
+      .map(id => id.trim())
+      .filter(id => id && sheetData[id]);
+
+    if (ids.length === 0) {
+      alert("No valid student IDs found.");
+      return;
+    }
+
+    if (!confirm(`Are you sure you want to remove ${ids.length} student(s)? This cannot be undone.`)) {
+      return;
+    }
+
+    let completed = 0;
+
+    ids.forEach(id => {
+      fetch(`${SHEETDB_API}/ID/${id}`, { method: "DELETE" })
+        .then(() => {
+          completed++;
+          if (completed === ids.length) {
+            alert(`${ids.length} student(s) removed successfully!`);
+            fetchSheetData(showAdminDashboard);
+          }
+        });
+    });
+
+  } else {
+    alert("Invalid option. Please type 1 or 2.");
+  }
+};
+
+    window.addExpensePrompt = function() {
+  // --- Step 1: Choose where to add expenses ---
+  const targetType = prompt(
+    "Where do you want to add expenses?\n" +
+    "1. One student\n" +
+    "2. Multiple selected students\n" +
+    "3. All students\n\n" +
+    "Type 1, 2, or 3:"
+  );
+  if (!targetType) return;
+
+  let studentIds = [];
+
+  if (targetType === "1") {
+    // One student
+    const id = prompt("Enter the Student ID:");
+    if (!id || !sheetData[id]) {
+      alert("Student ID not found.");
+      return;
+    }
+    studentIds.push(id);
+
+  } else if (targetType === "2") {
+    // Multiple selected students
+    alert("Enter multiple Student IDs separated by commas (e.g. 2023001,2023002,2023005)");
+    const idsInput = prompt("Enter Student IDs:");
+    if (!idsInput) return;
+    const ids = idsInput.split(",").map(i => i.trim()).filter(i => i);
+    const validIds = ids.filter(id => sheetData[id]);
+    if (validIds.length === 0) {
+      alert("No valid Student IDs found.");
+      return;
+    }
+    studentIds = validIds;
+
+  } else if (targetType === "3") {
+    // All students
+    studentIds = Object.keys(sheetData).filter(id => id !== "shared");
+  } else {
+    alert("Invalid choice.");
+    return;
+  }
+
+  // --- Step 2: Choose number of expenses ---
+  const countType = prompt("Add:\n1. One expense\n2. Multiple expenses\nType 1 or 2:");
+  if (!countType) return;
+
+  let newExpenses = [];
+
+  if (countType === "2") {
+    // Multiple expenses
+    const count = parseInt(prompt("How many expenses do you want to add?"), 10);
+    if (isNaN(count) || count <= 0) {
+      alert("Invalid number of expenses.");
+      return;
+    }
+
+    for (let i = 0; i < count; i++) {
+      const item = prompt(`Enter name for expense #${i + 1}:`);
+      if (!item) continue;
+      const amount = parseFloat(prompt(`Enter amount for "${item}":`));
+      if (isNaN(amount)) continue;
+      newExpenses.push({ item, amount });
+    }
+
+  } else if (countType === "1") {
+    // Single expense
+    const item = prompt("Enter expense item:");
+    const amount = parseFloat(prompt("Enter amount:"));
+    if (!item || isNaN(amount)) {
+      alert("Invalid input.");
+      return;
+    }
+    newExpenses.push({ item, amount });
+  } else {
+    alert("Invalid option.");
+    return;
+  }
+
+  if (newExpenses.length === 0) {
+    alert("No valid expenses entered.");
+    return;
+  }
+
+  // --- Step 3: Apply expenses to selected students ---
+  let completed = 0;
+  studentIds.forEach(id => {
+    const student = sheetData[id];
+    student.expenses.push(...newExpenses);
+
+    fetch(`${SHEETDB_API}/ID/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        data: { Expenses: JSON.stringify(student.expenses) }
+      })
+    }).then(() => {
+      completed++;
+      if (completed === studentIds.length) {
+        alert(`Expenses added successfully to ${studentIds.length} student(s)!`);
+        fetchSheetData(showAdminDashboard);
+      }
+    });
+  });
+};
+
+
+
+
+    window.filterAdminTable = function() {
+  const searchInput = document.getElementById('adminSearch').value.toLowerCase();
+  const table = document.getElementById('adminTable');
+  const rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+  
+  if (!searchInput.trim()) {
+    // Show all rows if search is empty
+    for (let i = 0; i < rows.length; i++) {
+      rows[i].style.display = '';
+    }
+    return;
+  }
+  
+  for (let i = 0; i < rows.length; i++) {
+    const idCell = rows[i].cells[0].textContent.toLowerCase();
+    const nameCell = rows[i].cells[1].textContent.toLowerCase();
+    
+    if (idCell.includes(searchInput) || nameCell.includes(searchInput)) {
+      rows[i].style.display = '';
+    } else {
+      rows[i].style.display = 'none';
+    }
+  }
+};
+
+    // Initial load
+    fetchSheetData();
+  </script>
+</body>
+</html>
